@@ -1,0 +1,18 @@
+version: "0.5"
+
+processes:
+  netto-zorg:
+    description: Netto-zorg lokaal op http://localhost:8000
+    # Pak netto-zorg-website.zip uit in de map "site" naast dit bestand
+    command: python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+    readiness_probe:
+      http_get:
+        host: 127.0.0.1
+        scheme: http
+        port: 8000
+        path: /
+      initial_delay_seconds: 1
+      period_seconds: 5
+    availability:
+      restart: on_failure
+      max_restarts: 3

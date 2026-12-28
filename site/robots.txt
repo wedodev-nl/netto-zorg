@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wedodev-nl.github.io/netto-zorg/sitemap.xml
